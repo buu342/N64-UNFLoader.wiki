@@ -13,13 +13,13 @@ After probing the connected devices with `FT_GetDeviceInfoList`, it is a matter 
 | HW2 | 64drive USB device   | 0x4036014  |
 
 ### Opening a 64Drive's USB interface
-To upload a ROM, the N64 must be turned off and the USB must be connected. Open the deivce using `FT_Open`, resetting the device with `FT_ResetDevice` and setting it's timeouts to a large enough value (by default, 5000 miliseconds). If the HW2 is being used, synchronous mode is set by using `FT_SetBitMode` on `FT_BITMODE_RESET` and `FT_BITMODE_SYNC_FIFO` with mask value of `0xFF`. Finally, it is recommended to purge the receive and transmission buffers with the use of the `FT_Purge` command with the mask `FT_PURGE_RX | FT_PURGE_TX`.
+Open the deivce using `FT_Open`, resetting the device with `FT_ResetDevice` and setting it's timeouts to a large enough value (by default, 5000 miliseconds). If the HW2 is being used, synchronous mode is set by using `FT_SetBitMode` on `FT_BITMODE_RESET` and `FT_BITMODE_SYNC_FIFO` with mask value of `0xFF`. Finally, it is recommended to purge the receive and transmission buffers with the use of the `FT_Purge` command with the mask `FT_PURGE_RX | FT_PURGE_TX`.
 
 ### 64Drive USB protocol
 TODO
 
 ### Uploading a ROM via USB
-TODO
+To upload a ROM, the N64 must be turned off and the USB must be connected. 
 
 ### N64->PC USB Communication
 TODO
