@@ -24,7 +24,7 @@ Open the deivce using `FT_Open`, resetting the device with `FT_ResetDevice` and 
 As explained in the hardware spec, the 64Drive uses a command based protocol for communication. Everything you need to know about the available commands are already explained there on pages 15 to 21.
 
 ### Uploading a ROM via USB
-To upload a ROM, the N64 must be turned off and the USB must be connected. The 64Drive does not set the CIC and savetypes by default, and therefore these must be sent with the `0x72` and `0x70` commands respectively. The 0x20 command is then used to upload the ROM itself.
+To upload a ROM, the N64 must be turned off and the USB must be connected. The 64Drive does not set the CIC and savetypes by default, and therefore these must be sent with the `0x72` and `0x70` commands respectively. The `0x20` command is then used to upload the ROM itself.
 
 ### N64->PC USB Communication
 In order to send data to the connected PC, follow the instructions outlines in page 14 of the hardware specification document. For the `Block Type` value mentioned in `Param1/Result1`, simply use one of the DATATYPE values described in the previous chapter. The data sent by the 64Drive will be automatically formatted in the communication protocol used by UNFLoader (IE the 64Drive will send `DMA@` followed by the data header for you, meaning you will not need to append this data manually into what you send through USB).
