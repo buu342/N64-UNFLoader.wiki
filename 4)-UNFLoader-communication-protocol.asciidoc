@@ -1,1 +1,23 @@
-TODO
+All data gets sent in the following manner:
+
+* 4 Bytes with `'D' 'M' 'A' '@'` to signalize data start.
+* 4 Bytes with 1 byte for the data type and 3 for the size of the data.
+* N bytes with the data.
+* 4 bytes with `'C' 'M' 'P' 'H'` to signalize data end.
+
+The data type mentioned is up to the developer to implement. If you wish to add more data types so that the data is handled differently on the PC side, you must make changes to UNFLoader's `debug.c` file to add support for said command (check the `debug_main()` function's switch statement). Make sure you also add your new data types to the USB library's `usb.h`! Here's a list of default data types:
+```c
+// Incoming data is text for printf
+#define DATATYPE_TEXT       0x01
+
+// Incoming data is raw binary
+#define DATATYPE_RAWBINARY  0x02
+
+// Incoming data describes contents of next incoming data
+// Use to help you process the data that comes after it (see screenshot implmentation)
+#define DATATYPE_HEADER     0x03
+
+// Incoming data is a framebuffer
+#define DATATYPE_SCREENSHOT 0x04
+```
+There is no checksum in place to detect the authenticity of the data. This might be implemented at a later date...
