@@ -1,5 +1,12 @@
+TODO
+
+### Uploading a ROM
+TODO
+
+### Debug mode
 If the `-d` argument is provided to UNFLoader during intialization, once a ROM is uploaded to a flashcart, UNFLoader enters `debug mode`. In this state, the tool enters an loop where it periodically calls the `FT_GetQueueStatus` function to detect incoming data. 
 
+### Communication protocol
 All data gets sent in the following manner:
 
 * 4 Bytes with `'D' 'M' 'A' '@'` to signalize data start.
@@ -22,4 +29,6 @@ The data type mentioned is up to the developer to implement. If you wish to add 
 // Incoming data is a framebuffer
 #define DATATYPE_SCREENSHOT 0x04
 ```
+
+### Data checksum
 There is no checksum in place to detect the authenticity of the data. This might be implemented at a later date...
