@@ -61,7 +61,9 @@ The `DATATYPE_HEADER` type exists to allow the N64 to describe the data it's abo
 
 The user can type text into the command prompt in debug mode. When ENTER is pressed, this data is sent to the N64 using `DATATYPE_TEXT`. This is called a "command". 
 
-When sending commands, the user can choose to wrap a filepath with '@' characters. This instead will cause UNFLoader to open the file wrapped in the delimiter characters and append it to the data it'll send. If the sent data only contains a filepath with '@' characters, then UNFLoader will simply send the contents of the file with `DATATYPE_RAWBINARY`. However, the user can choose to append data with some text before it, for instance: `texture @file.bin@ 32`. In this case, UNFLoader will use `DATATYPE_TEXT` but replace `file.bin` with the size of the file in bytes, and the contents of the file will be appended after the second '@'. So in that example, if `file.bin` contained `abc`, then the data portion of the sent data block will be `texture @3@abc 32`.
+When sending commands, the user can choose to wrap a filepath with '@' characters. This instead will cause UNFLoader to open the file wrapped in the delimiter characters and append it to the data it'll send. If the sent data only contains a filepath with '@' characters, then UNFLoader will simply send the contents of the file with `DATATYPE_RAWBINARY`. However, the user can choose to append data with some text before or after it, for instance: `texture @file.bin@ 32`. In this case, UNFLoader will use `DATATYPE_TEXT` but replace `file.bin` with the size of the file in bytes, and the contents of the file will be appended after the second '@'. So in that example, if `file.bin` contained `abc`, then the data portion of the sent data block will be `texture @3@abc 32`.
+
+:warning: UNFLoader only supports appending 1 file per command.
 
 
 ### Data checksum
