@@ -4,23 +4,23 @@ UNFLoader starts by detecting the connected flashcart and then assigns function 
 ### How UNFLoader abstracts the different flashcarts
 UNFLoader provides the following functions (located in `device.h`) to abstract different processes of flashcart USB communication:
 ```cpp
-    // Finds what cart is connected via USB and initializes the function pointers
-    void  device_find(int automode);
+// Finds what cart is connected via USB and initializes the function pointers
+void  device_find(int automode);
 
-    // Opens the USB pipeline
-    void  device_open();
+// Opens the USB pipeline
+void  device_open();
 
-    // Sends a ROM via USB given a filepath
-    void  device_sendrom(char* rompath);
+// Sends a ROM via USB given a filepath
+void  device_sendrom(char* rompath);
 
-    // Uploads arbitrary data to the connected flashcart (More on this later)
-    void  device_senddata(int datatype, char* data, u32 size);
+// Uploads arbitrary data to the connected flashcart (More on this later)
+void  device_senddata(int datatype, char* data, u32 size);
 
-    // Checks if the USB pipeline is open
-    bool  device_isopen();
+// Checks if the USB pipeline is open
+bool  device_isopen();
 
-    // Closes the USB pipeline
-    void  device_close();
+// Closes the USB pipeline
+void  device_close();
 ```
 
 
