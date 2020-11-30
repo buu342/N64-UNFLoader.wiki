@@ -56,7 +56,7 @@ The `DATATYPE_HEADER` type exists to allow the N64 to describe the data it's abo
 
 
 ### Data checksum
-There is no checksum in place to detect the authenticity of the data. This might be implemented at a later date, but for now it is unused to speed up USB operations. A very simple method for a checksum would be to add every single byte of the received data together, and might be adopted in the near future...
+There is no checksum in place to detect the authenticity of the data. This might be implemented at a later date, but for now it is unused to speed up USB operations. A very simple method for a checksum would be to add every single byte of the received data together, and might be adopted in the future...
 
 
 ---
