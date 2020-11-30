@@ -1,6 +1,6 @@
 This page describes how the UNFLoader tool and USB library handles the 64Drive flash cart.
 
-The 64Drive is a flashcart developed by marshallh and sold on his [retroactive](http://retroactive.be/) website. It features a very fast 8MB/s USB FTDI chip, and [very extensive documentation](http://64drive.retroactive.be/dl.php?id=hardwarespec/) (Denoted hereafter as "hardware specification" or "hardware spec"). The 64Drive's USB hardware only works if the cart is running firmware versions 2.05 and above. The 64Drive is available in two different hardware revisions, Hardware 1 and Hardware 2 (Denoted hereafter as "HW1" and "HW2" respectively)
+The 64Drive is a flashcart developed by marshallh and sold on his [retroactive](http://retroactive.be/) website. It features a very fast 8MB/s USB FTDI chip, and [very extensive documentation](http://64drive.retroactive.be/dl.php?id=hardwarespec/) (Denoted hereafter as "hardware specification" or "hardware spec"). The 64Drive's USB protocol only works if the cart is running firmware versions 2.05 and above. The 64Drive is available in two different hardware revisions, Hardware 1 and Hardware 2 (Denoted hereafter as "HW1" and "HW2" respectively)
 
 On the 64Drive, reads from cartridge space are mapped to SDRAM, meaning that you can use the `osPiRead` and `osPiWrite` functions to address the different cartridge interface devices.
 
