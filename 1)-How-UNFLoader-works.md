@@ -37,6 +37,8 @@ When **uploading or receiving** arbitrary data (Denoted hereafter as "data block
 * N bytes with the data, where N is the size value provided in the data header. 
 * Finally, 4 bytes with `'C' 'M' 'P' 'H'` to signalize data end <sup>[1]</sup>.
 
+:warning: When calling the `device_senddata` function in UNFLoader, it will automatically format the data to fit the communication protocol, the developer needn't worry about doing the formatting himself. Same applies for when calling `usb_write` or `usb_read` on the N64 side. The library will automatically format the data with this, and abstract it away from the developer. More on this (regarding the N64 library) in the next chapter.
+
 The data header provides two important chunks of information. The first byte of the data header contains the type of data which is being sent/received, and the next 3 bytes state how large the incoming data is (Which can range between 1 byte to a maximum of 8MB). The data type mentioned in the first byte of the data header is up to the developer to implement, with the following data types already provided by default:
 ```c
 // Incoming data is text for printf
@@ -53,6 +55,13 @@ The data header provides two important chunks of information. The first byte of 
 ```
 
 The `DATATYPE_HEADER` type exists to allow the N64 to describe the data it's about to send in the next USB data block in more detail. For instance, a framebuffer can be of an arbitrary size (such as 320x240 for NTSC and 320×288 for PAL) and bit depth (16 bits or 32 bits). Because of this, before sending a data block with `DATATYPE_SCREENSHOT`, a `DATATYPE_HEADER` data block is sent first, containing 16 bytes of data (4 with `DATATYPE_SCREENSHOT` so that we know the next incoming block is a framebuffer, 4 for the width in pixels, 4 for the height in pixels, and another 4 with the bit depth). You can use this header data type to assist you when sending complex data through USB.
+
+
+### Sending data in Debug Mode
+
+The user can type text into the command prompt in debug mode. When ENTER is pressed, this data is sent to the N64 using `DATATYPE_TEXT`. This is called a "command". 
+
+When sending commands, the user can choose to wrap a filepath with '@' characters. This instead will cause UNFLoader to open the file wrapped in the delimiter characters and append it to the data it'll send. If the sent data only contains a filepath with '@' characters, then UNFLoader will simply send the contents of the file with `DATATYPE_RAWBINARY`. However, the user can choose to append data with some text before it, for instance: `texture @file.bin@ 32`. In this case, UNFLoader will use `DATATYPE_TEXT` but replace `file.bin` with the size of the file in bytes, and the contents of the file will be appended after the second '@'. So in that example, if `file.bin` contained `abc`, then the data portion of the sent data block will be `texture @3@abc 32`.
 
 
 ### Data checksum
