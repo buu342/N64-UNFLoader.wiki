@@ -35,7 +35,7 @@ When **uploading or receiving** arbitrary data (Denoted hereafter as "data block
 * 4 Bytes with `'D' 'M' 'A' '@'` to signalize data start.
 * 4 Bytes with the data header (more on this in a bit).
 * N bytes with the data, where N is the size value provided in the data header. 
-* Finally, 4 bytes with `'C' 'M' 'P' 'H'` to signalize data end<sup>[1]</sup>.
+* Finally, 4 bytes with `'C' 'M' 'P' 'H'` to signalize data end <sup>[1]</sup>.
 
 The data header provides two important chunks of information. The first byte of the data header contains the type of data which is being sent/received, and the next 3 bytes state how large the incoming data is (Which can range between 1 byte to a maximum of 8MB). The data type mentioned in the first byte of the data header is up to the developer to implement, with the following data types already provided by default:
 ```c
