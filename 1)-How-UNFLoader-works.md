@@ -60,4 +60,4 @@ There is no checksum in place to detect the authenticity of the data. This might
 
 
 ---
-> [1] The CMP signal is currently not used when uploading arbitrary data to the 64Drive on the N64 side (but it is used on the PC side). The reason for this is explained in the 64Drive chapter.
+> [1] The CMP signal is currently not used when uploading arbitrary data to the 64Drive. The reason for this is explained in the 64Drive chapter.
