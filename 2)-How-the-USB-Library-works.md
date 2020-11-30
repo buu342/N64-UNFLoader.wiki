@@ -82,4 +82,4 @@ int debug_sizecommand();
 // Prints a list of commands to the developer's command prompt.
 void debug_printcommands();
 ```
-Unlike the USB library, it isn't strictly required to call `debug_pollcommands` periodically to check for incoming data, as calling any other debug function will check for incoming USB data first and deal with it accordingly. **However it is still recommended to do so** as the USB pipeline will be blocked until that data is processed, and you will risk timing out UNFLoader.
+Unlike the USB library, it isn't strictly required to call `debug_pollcommands` periodically to check for incoming data, as calling any other debug function will check for incoming USB data first and deal with it accordingly. **However it is still recommended to do so** as the USB pipeline will be blocked until that data is processed, and you will risk timing out UNFLoader if you take too long to read it.
