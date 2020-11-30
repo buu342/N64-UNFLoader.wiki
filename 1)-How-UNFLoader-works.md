@@ -1,5 +1,6 @@
 UNFLoader starts by detecting the connected flashcart and then assigns function pointers to functions related to said cart. These function pointers provide a way to abstract which flashcart the tool is connected to, and makes it easier for developers to extend the tool's functionality without needing to know how each cart works.
 
+
 ### How UNFLoader abstracts the different flashcarts
 UNFLoader provides the following functions (located in `device.h`) to abstract different processes of flashcart USB communication:
 ```cpp
@@ -22,8 +23,10 @@ UNFLoader provides the following functions (located in `device.h`) to abstract d
     void  device_close();
 ```
 
+
 ### Debug mode
 If the `-d` argument is provided to UNFLoader during intialization, once a ROM is uploaded to a flashcart, UNFLoader enters `debug mode`. In this state, the tool enters an loop where it periodically calls the `FT_GetQueueStatus` function to detect incoming data. This is handled by the `debug_main` function in `debug.cpp`.
+
 
 ### Communication protocol
 How does the tool know what to do with the incoming data? How can it differentiate between prints and binary data? How does it know if the incoming data is part of a larger block? The answer is that UNFLoader uses a specific communication protocol to deal with these problems.
@@ -50,5 +53,10 @@ The data header provides two important chunks of information. The first byte of 
 #define DATATYPE_SCREENSHOT 0x04
 ```
 
+
 ### Data checksum
 There is no checksum in place to detect the authenticity of the data. This might be implemented at a later date, but for now it is unused to speed up USB operations. A very simple method for a checksum would be to add every single byte of the received data together.
+
+
+---
+> [1] The CMP signal is currently not used when uploading arbitrary data to the 64Drive on the N64 side (but it is used on the PC side). The reason for this is explained in the 64Drive chapter.
