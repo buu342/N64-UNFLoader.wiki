@@ -4,7 +4,7 @@ The 64Drive is a flashcart developed by marshallh and sold on his [retroactive](
 
 On the 64Drive, reads from cartridge space are mapped to SDRAM, meaning that you can use the `osPiRead` and `osPiWrite` functions to address the different cartridge interface devices.
 
-:warning: **All data (both sent and received) on the 64Drive must be 4 byte aligned.**
+:warning: **All data (both sent and received) on the 64Drive must be 4 byte aligned.** UNFLoader and the USB library will automatically pad any data that doesn't fit this size requirement with zeroes.
 
 
 ### Differences between Hardware 1 and 2 revisions
