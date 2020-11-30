@@ -8,7 +8,7 @@ On the 64Drive, reads from cartridge space are mapped to SDRAM, meaning that you
 
 
 ### Differences between Hardware 1 and 2 revisions
-HW1 runs in Asynchronous mode while HW2 runs in Synchronous. For USB communication, HW2 features a mode called "Extended Address", which allows the 64Drive to support ROMs up to 256MB in size. This functionality, while convenient (as will be clear in a later chapter), has not been put to use in UNFLoader.
+HW1 runs in Asynchronous mode while HW2 runs in Synchronous. For USB communication, HW2 features a mode called "Extended Address", which allows the 64Drive to support ROMs up to 256MB in size. This functionality, while convenient (since ROM space would not be eaten by the USB buffers), has not been put to use in UNFLoader.
 
 
 ### Detecting a 64Drive (PC side)
