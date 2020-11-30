@@ -46,12 +46,13 @@ The data header provides two important chunks of information. The first byte of 
 #define DATATYPE_RAWBINARY  0x02
 
 // Incoming data describes contents of next incoming data
-// Use to help you process the data that comes after it (see screenshot implmentation)
 #define DATATYPE_HEADER     0x03
 
 // Incoming data is a framebuffer
 #define DATATYPE_SCREENSHOT 0x04
 ```
+
+The `DATATYPE_HEADER` type exists to allow the N64 to describe the data it's about to send in the next USB data block in more detail. For instance, a framebuffer can be of an arbitrary size (such as 320x240 for NTSC and 320×288 for PAL) and bit depth (16 bits or 32 bits). Because of this, before sending a data block with `DATATYPE_SCREENSHOT`, a `DATATYPE_HEADER` block is sent first, containing 16 bytes of data (4 with `DATATYPE_SCREENSHOT` So that we know the next incoming block is a framebuffer, 4 for the width in pixels, 4 for the height in pixels, and another 4 with the bit depth). You can use this header datatype to assist you when sending complex data through USB.
 
 
 ### Data checksum
