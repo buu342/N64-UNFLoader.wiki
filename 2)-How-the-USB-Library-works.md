@@ -53,7 +53,7 @@ It was mentioned that the USB buffers are used for both reading and writing, whi
 
 
 ### The debug library
-The debug library abstracts the USB library further with a thread specific for USB I/O, and by providing a set of useful functions for parsing incoming  commands. By default, the USB thread has a really high priority, and does not yield until it is finished processing. The following functions are available:
+The debug library abstracts the USB library further with a thread specific for USB I/O, and by providing a set of useful functions for parsing incoming  commands. By default, the USB thread has a really high priority, and does not yield until it is finished processing. If you use the debug library, there is little need to use the USB library. The following functions are available:
 ```c
 // Initializes the debug and USB library.
 void debug_initialize();
@@ -82,3 +82,4 @@ int debug_sizecommand();
 // Prints a list of commands to the developer's command prompt.
 void debug_printcommands();
 ```
+Unlike the USB library, it isn't strictly required to call `debug_pollcommands` periodically to check for incoming data, as calling any other debug function will check for incoming USB data first and deal with it accordingly. **However it is still recommended to do so** as the USB pipeline will be blocked until that data is processed, and you will risk timing out UNFLoader.
