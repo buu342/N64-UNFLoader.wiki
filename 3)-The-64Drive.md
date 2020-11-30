@@ -4,10 +4,12 @@ The 64Drive is a flashcart developed by marshallh and sold on his [retroactive](
 
 On the 64Drive, reads from cartridge space are mapped to SDRAM, meaning that you can use the `osPiRead` and `osPiWrite` functions to address the different cartridge interface devices.
 
-**All data (both sent and received) on the 64Drive must be 4 byte aligned.**
+:warning: **All data (both sent and received) on the 64Drive must be 4 byte aligned.**
+
 
 ### Differences between Hardware 1 and 2 revisions
 HW1 runs in Asynchronous mode while HW2 runs in Synchronous. For USB communication, HW2 features a mode called "Extended Address", which allows the 64Drive to support ROMs up to 256MB in size. This functionality, while convenient (as will be clear in a later chapter), has not been put to use in UNFLoader.
+
 
 ### Detecting a 64Drive (PC side)
 After probing the connected devices with `FT_GetDeviceInfoList`, it is a matter comparing the `Description` and `ID` values of the `FT_DEVICE_LIST_INFO_NODE` to see if they match up with any of the following:
@@ -16,20 +18,26 @@ After probing the connected devices with `FT_GetDeviceInfoList`, it is a matter 
 | HW1 | 64drive USB device A | 0x4036010  |
 | HW2 | 64drive USB device   | 0x4036014  |
 
+
 ### Detecting a 64Drive (N64 side)
 Simply call `osPiReadIo`, reading from the `Hardware Magic` value described in the Registers table on page 2 of the hardware spec. The connected device is a 64Drive if the returned value is equivalent to `0x55444556`.
+
 
 ### Opening the 64Drive's USB interface (PC side)
 Open the deivce using `FT_Open`, resetting the device with `FT_ResetDevice` and setting it's timeouts to a large enough value (by default, 5000 miliseconds). If the HW2 is being used, synchronous mode is set by using `FT_SetBitMode` on `FT_BITMODE_RESET` and `FT_BITMODE_SYNC_FIFO` with mask value of `0xFF`. Finally, it is recommended to purge the receive and transmission buffers with the use of the `FT_Purge` command with the mask `FT_PURGE_RX | FT_PURGE_TX`.
 
+
 ### The 64Drive's USB protocol (PC side)
 As explained in the hardware spec, the 64Drive uses a command based protocol for communication. Everything you need to know about the available commands are already explained there on pages 15 to 21.
+
 
 ### Uploading a ROM via USB
 To upload a ROM, the N64 must be turned off and the USB must be connected. The 64Drive does not set the CIC and savetypes by default, and therefore these must be sent with the `0x72` and `0x70` commands respectively. The `0x20` command is then used to upload the ROM itself.
 
+
 ### N64->PC USB Communication
 In order to send data to the connected PC, follow the instructions outlines in page 14 of the hardware specification document. For the `Block Type` value mentioned in `Param1/Result1`, simply use one of the DATATYPE values described in the previous chapter. The data sent by the 64Drive will be automatically formatted in the communication protocol used by UNFLoader (IE the 64Drive will send `DMA@` followed by the data header for you, meaning you will not need to append this data manually into what you send through USB).
+
 
 ### PC->N64 USB Communication
 On page 13 of the hardware spec, the process for arming the USB FIFO to receive data from the PC is explained, and in page 14 it is shown how to disarm the USB FIFO. **However the arming process described in the document is wrong.** This, I believe, is due to a bug in the firmware, however I cannot confirm it as marshallh has been difficult to reach. 
