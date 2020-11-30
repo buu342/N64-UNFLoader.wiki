@@ -37,6 +37,7 @@ void usb_purge();
 ### Communication protocol
 The communication protocol used by the USB library is exactly the same as UNFLoader's (obviously). Just like with UNFLoader, the developer needn't worry about creating the data headers/CMP signal and attaching it to the data, as the library will handle that for you. `usb_poll` will return 0 when there is no incoming data, and will otherwise return the data header (1 byte for the data type, and 3 bytes for the amount of data **left to read**). The`macros `USBHEADER_GETTYPE` and `USBHEADER_GETSIZE` exist to simplify extracting this data from the return value of `usb_poll`. 
 
+
 ### How is data stored?
 It was mentioned in the previous chapter that the USB library accepts up to 8MB of incoming USB data. How is this possible when the N64 only has 4-8MB of RAM? The answer is that the data is actually stored in ROM, because these flashcarts all have volatile ROM (otherwise, we wouldn't be able to upload via USB). The data is placed in the last megabytes of ROM, with a default size of 1MB (which can be increased/decreased by modifying `usb.h`). This means that, by default, your ROM can only be up to 63MB in size, as the last MB is reserved for the USB buffer. Increasing the size of the USB buffer means you get less ROM. This buffer is used for both USB reading **and** USB writing. 
 
