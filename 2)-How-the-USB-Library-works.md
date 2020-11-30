@@ -35,7 +35,7 @@ void usb_purge();
 
 
 ### Communication protocol
-The communication protocol used by the USB library is exactly the same as UNFLoader's (obviously). Just like with UNFLoader, the developer needn't worry about creating the data headers/CMP signal and attaching it to the data, as the library will handle that for you. `usb_poll` will return 0 when there is no incoming data, and will otherwise return the data header (1 byte for the data type, and 3 bytes for the amount of data **left to read**). The`macros `USBHEADER_GETTYPE` and `USBHEADER_GETSIZE` exist to simplify extracting this data from the return value of `usb_poll`. 
+The communication protocol used by the USB library is exactly the same as UNFLoader's (obviously). Just like with UNFLoader, the developer needn't worry about creating the data headers/CMP signal and attaching it to the data, as the library will handle that for you. `usb_poll` will return 0 when there is no incoming data, and will otherwise return the data header (1 byte for the data type, and 3 bytes for the amount of data **left to read**). The `USBHEADER_GETTYPE` and `USBHEADER_GETSIZE` macros exist to simplify extracting this data from the return value of `usb_poll`. 
 
 
 ### How is data stored?
