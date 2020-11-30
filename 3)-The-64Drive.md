@@ -4,6 +4,8 @@ The 64Drive is a flashcart developed by marshallh and sold on his [retroactive](
 
 On the 64Drive, reads from cartridge space are mapped to SDRAM, meaning that you can use the `osPiRead` and `osPiWrite` functions to address the different cartridge interface devices.
 
+**All data (both sent and received) on the 64Drive must be 4 byte aligned.**
+
 ### Differences between Hardware 1 and 2 revisions
 HW1 runs in Asynchronous mode while HW2 runs in Synchronous. For USB communication, HW2 features a mode called "Extended Address", which allows the 64Drive to support ROMs up to 256MB in size. This functionality, while convenient (as will be clear in a later chapter), has not been put to use in UNFLoader.
 
