@@ -31,13 +31,13 @@ If the `-d` argument is provided to UNFLoader during intialization, once a ROM i
 ### Communication protocol
 How does the tool know what to do with the incoming data? How can it differentiate between prints and binary data? How does it know if the incoming data is part of a larger block? The answer is that UNFLoader uses a specific communication protocol to deal with these problems.
 
-When **uploading or receiving** arbitrary data, UNFLoader expects the data to be formatted like so:
+When **uploading or receiving** arbitrary data (Denoted hereafter as "data block"), UNFLoader expects it to be formatted like so:
 * 4 Bytes with `'D' 'M' 'A' '@'` to signalize data start.
 * 4 Bytes with the data header (more on this in a bit).
 * N bytes with the data, where N is the size value provided in the data header. 
 * Finally, 4 bytes with `'C' 'M' 'P' 'H'` to signalize data end<sup>[1]</sup>.
 
-The data header provides two important chunks of information. The first byte of the data header contains the type of data which is being sent/received, and the next 3 bytes state how large the incoming data is (Which can range between 1 byte to a maximum of 8MB). The data type mentioned in the first byte is up to the developer to implement, however the following data types are already provided by default:
+The data header provides two important chunks of information. The first byte of the data header contains the type of data which is being sent/received, and the next 3 bytes state how large the incoming data is (Which can range between 1 byte to a maximum of 8MB). The data type mentioned in the first byte of the data header is up to the developer to implement, with the following data types already provided by default:
 ```c
 // Incoming data is text for printf
 #define DATATYPE_TEXT       0x01
@@ -52,11 +52,11 @@ The data header provides two important chunks of information. The first byte of 
 #define DATATYPE_SCREENSHOT 0x04
 ```
 
-The `DATATYPE_HEADER` type exists to allow the N64 to describe the data it's about to send in the next USB data block in more detail. For instance, a framebuffer can be of an arbitrary size (such as 320x240 for NTSC and 320×288 for PAL) and bit depth (16 bits or 32 bits). Because of this, before sending a data block with `DATATYPE_SCREENSHOT`, a `DATATYPE_HEADER` block is sent first, containing 16 bytes of data (4 with `DATATYPE_SCREENSHOT` So that we know the next incoming block is a framebuffer, 4 for the width in pixels, 4 for the height in pixels, and another 4 with the bit depth). You can use this header datatype to assist you when sending complex data through USB.
+The `DATATYPE_HEADER` type exists to allow the N64 to describe the data it's about to send in the next USB data block in more detail. For instance, a framebuffer can be of an arbitrary size (such as 320x240 for NTSC and 320×288 for PAL) and bit depth (16 bits or 32 bits). Because of this, before sending a data block with `DATATYPE_SCREENSHOT`, a `DATATYPE_HEADER` data block is sent first, containing 16 bytes of data (4 with `DATATYPE_SCREENSHOT` so that we know the next incoming block is a framebuffer, 4 for the width in pixels, 4 for the height in pixels, and another 4 with the bit depth). You can use this header data type to assist you when sending complex data through USB.
 
 
 ### Data checksum
-There is no checksum in place to detect the authenticity of the data. This might be implemented at a later date, but for now it is unused to speed up USB operations. A very simple method for a checksum would be to add every single byte of the received data together.
+There is no checksum in place to detect the authenticity of the data. This might be implemented at a later date, but for now it is unused to speed up USB operations. A very simple method for a checksum would be to add every single byte of the received data together, and might be adopted in the near future...
 
 
 ---
