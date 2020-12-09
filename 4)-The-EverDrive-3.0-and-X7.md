@@ -22,6 +22,7 @@ Unlike the 64Drive, the EverDrive does not feature a magic value which we can re
 * Write the data to `0xA4600000`
 * Write the address (`0xBF808004`) to `0xA4600004`
 * Write the length/512-1 to `0xA460000C`
+
 :warning: When reading from EverDrive registers, write the length to `0xA4600008` instead.
 Once the key has been written, read from the register located at `0xBF800014`. The return value should be `0xED640008` if a 3.0 is present, or `0xED640013` if an X7 is instead.
 Writing to random registers is a bit of a risky thing, but it is how the ED is designed. Therefore, the EverDrive is checked last in the USB library in order to avoid crashing other flashcarts. In practice, writing to these addresses hasn't caused problems for the 64Drive, but the potential is always there...
