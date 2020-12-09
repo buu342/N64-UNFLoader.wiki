@@ -1,6 +1,6 @@
 This page describes how the UNFLoader tool and USB library handles the EverDrive flash carts.
 
-The EverDrive 3.0 and X7 are made by KRIKzz, with the X7 still being sold [on his website](https://krikzz.com/store/home/55-everdrive-64-x7.html). It features a slower 1MB/s USB FTDI chip, and all documentation is available solely through sample code on [KRIKzz's git page](https://github.com/krikzz/ED64/tree/master/ED64-XIO). There is a current ongoing effort by NetworkFusion to improve [the documentation](https://github.com/krikzz/ED64/blob/master/docs/table_of_contents.md) for the cart.
+The EverDrive 3.0 and X7 are made by KRIKzz, with the X7 still being sold [on his website](https://krikzz.com/store/home/55-everdrive-64-x7.html). It features a slower 1MB/s USB FTDI chip, and all documentation is available solely through the official OS code on [KRIKzz's git page](https://github.com/krikzz/ED64/tree/master/ED64-XIO). There is a current ongoing effort by NetworkFusion to improve [the documentation](https://github.com/krikzz/ED64/blob/master/docs/table_of_contents.md) for the cart.
 
 Unlike the 64Drive, the EverDrive must first be booted into for USB functions to work. This is because the initial ROM loading process has to be done through whatever OS is currently running on the cart. For simplification reasons, this wiki page will assume you are using either KRIKzz's OS, or NetworkFusion's unofficial OS (which uses the same OS USB protocol as KRIKzz's).
 
@@ -20,10 +20,11 @@ Unlike the 64Drive, the EverDrive's `FT_DEVICE_LIST_INFO_NODE` doesn't not conta
 ### Detecting a EverDrive (N64 side)
 Unlike the 64Drive, the EverDrive does not feature a magic value which we can read from easily [by design](https://twitter.com/krikzz/status/1318309612593045505). In order to detect whether the game is running on an EverDrive, you need to write `0xAA55` to the register located at `0xBF808004` using `osPiStartDma`, and then by writing the same data to the PI directly, like so:
 * Write the data to `0xA4600000`
-* Write the address (`0xBF808004`) to `0xA4600004`
+* Write the address (`0xBF808004`) to `0xA4600004`. A full list of addresses is available in the ED OS source code.
 * Write the length/512-1 to `0xA460000C`
 
 :warning: When reading from EverDrive registers, write the length to `0xA4600008` instead.
+
 Once the key has been written, read from the register located at `0xBF800014`. The return value should be `0xED640008` if a 3.0 is present, or `0xED640013` if an X7 is instead.
 Writing to random registers is a bit of a risky thing, but it is how the ED is designed. Therefore, the EverDrive is checked last in the USB library in order to avoid crashing other flashcarts. In practice, writing to these addresses hasn't caused problems for the 64Drive, but the potential is always there...
 
