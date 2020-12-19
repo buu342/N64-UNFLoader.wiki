@@ -45,7 +45,7 @@ It was mentioned in the previous chapter that the USB library accepts up to 8MB 
 
 When it comes to reading files appended in commands, the library **does not** abstract this, which means that you will read the '@' symbols and will need to deal with the data accordingly. 
 
-The `usb_poll` function doesn't actually just tell you if there's incoming data. Rather, it is the function that actually copies the incoming data from USB and writes it to ROM (after that, it'll just tell you how much date is left for you to process). `usb_read` doesn't actually read from USB, but rather from ROM where the data was placed (hence, why it is possible to skip or rewind). But for simplification reasons, I will refer to them as "reading from USB".
+The `usb_poll` function doesn't actually just tell you if there's incoming data. Rather, it is the function that actually copies the incoming data from USB and writes it to ROM (after that, it'll just tell you how much data is left for you to process). `usb_read` doesn't actually read from USB, but rather from ROM where the data was placed (hence, why it is possible to skip or rewind). But for simplification reasons, I will refer to them as "reading from USB".
 
 
 ### Concurrency
