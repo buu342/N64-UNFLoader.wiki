@@ -51,7 +51,7 @@ First, send 8 bytes to the N64 containing `DMA@` and the data header, so that th
 
 
 ### Important note about PC->N64 data
-If you try running [example 3](../tree/master/Examples#3-raw-usb-reading) on the 64Drive, you might notice that half or more of the things you send do not get echoed back, but example 4 works perfectly fine.
+If you try running [example 3](../tree/master/Examples#3-raw-usb-reading) on the 64Drive, you might notice that half or more of the things you send do not get echoed back, but [example 4](../tree/master/Examples#4-command-interpreter) works perfectly fine.
  
 Something which isn't explained in the hardware specification (possibly due to a firmware bug) is that the 64Drive will eventually lock up when armed and left running. For UNFLoader, I decided to arm the 64Drive, check if data was received, and then disarm it right after. Because this is done so quickly, the 64Drive can sometimes miss or drop the data... This problem only arises if the polling function is called too quickly, but will not be a problem for games running multiple threads.
 
