@@ -48,3 +48,11 @@ Another thing the hardware spec claims is that the armed buffer can by any size 
 Therefore, the following workaround has been used by UNFLoader. It's slow, it can sometimes completely miss incoming data, but it is better than nothing...
 
 First, send 8 bytes to the N64 containing `DMA@` and the data header, so that the USB library can know that it is going to receive data, what type of data, and the size of the data. Then, send the data in 512 byte blocks calling the write command (`0x40`) for each block. This means that all data will always be sent to the first 512 byte position in the armed ROM buffer, overwriting one another. The USB library will automatically offset this data to the correct position in ROM. However, because the first block of data will always be overwritten by the next, **you must send the data backwards** (IE, send the last block first, penultimate block after, etc... until you send the first block last). There is no need to send a final `CMPH` block at the end, this was omitted as it would overwrite the first block of data, which would be an annoying edge case to deal with...
+
+
+### Important note about PC->N64 data
+If you try running [example 3](../tree/master/Examples#3-raw-usb-reading) on the 64Drive, you might notice that half or more of the things you send do not get echoed back, but example 4 works perfectly fine.
+ 
+Something which isn't explained in the hardware specification (possibly due to a firmware bug) is that the 64Drive will eventually lock up when armed and left running. For UNFLoader, I decided to arm the 64Drive, check if data was received, and then disarm it right after. Because this is done so quickly, the 64Drive can sometimes miss or drop the data... This problem only arises if the polling function is called too quickly, but will not be a problem for games running multiple threads.
+
+A more correct approach would be to have a small delay before disarming (but would cause the games to slow down slightly since it has to check if it received data every time). However because most people won't be using the library in a bare, single threaded application like the example 3, I thought it was fine as is.
