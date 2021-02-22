@@ -34,7 +34,9 @@ Open the deivce using `FT_Open`, resetting the device with `FT_ResetDevice` and 
 
 
 ### Uploading a ROM via USB
-TODO
+If the ROM is less than 1MB, the `c` command with `0x10000000` and `0x100000 + 4096` as arguments must be sent, as well as the `t` command right after. The ED will echo back 16 bytes as an acknowledgement. This is to ensure that the ED will know to pad the ROM. Afterwards, the `W` command can be sent, once again with `0x10000000` and the actual size of the ROM (with padding if needed) as arguments. Now the ROM can be uploaded with `FT_Write` calls. Once finished, you must send the `s` command to boot the ROM. It is recommended that the pifboot command be sent with a delay after the ROM has been fully uploaded, to prevent any problems with the boot process.
+
+If you wish to change the savetype through USB, the save values must be appended to the ROM itself (It is recommended that you make a copy of the ROM and upload the copy, so that you can modify the header without affecting the original ROM). To do so, modify byte `0x3C` with `0x45` (ASCII value for `E`) and modify byte `0x3D` with `0x44` (ASCII value for `D`). This tells the EverDrive that the ROM will contain extra information in the offset `0x3F`. The high nibble will represent which save type to use (The full table of values can be accessed [here](https://github.com/N64-tools/ED64/blob/develop/docs/rom_config_database.md), while the low nibble with represent whether to use the Real Time Clock or not (`0x01` for `true`, `0x00` for `false`. Using the value `0x02` will state that your ROM is region free). Once the save value has been set, you must send 256 bytes with the filename that will be used to store the save file in. The filename should preferably match your ROM, and should not have an extension attached. The save file will only be created if any save data is actually made.
 
 
 ### N64->PC USB Communication
