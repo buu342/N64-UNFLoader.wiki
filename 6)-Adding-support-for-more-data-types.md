@@ -1,4 +1,4 @@
-This section describes how to add more datatypes to UNFLoader.
+This section describes how to add more datatypes to UNFLoader and the USB library.
 
 
 ### N64 Side
