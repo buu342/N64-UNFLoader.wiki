@@ -1,1 +1,31 @@
+This page describes how the UNFLoader tool and USB library handles the SummerCart64 flash cart.
+
+TODO
+
+
+### Detecting a SummerCart64 (PC side)
+TODO
+
+
+### Detecting a SummerCart64 (N64 side)
+TODO
+
+
+### Opening the SummerCart64's USB interface (PC side)
+TODO
+
+
+### The SummerCart64's USB protocol (PC side)
+TODO
+
+
+### Uploading a ROM via USB
+TODO
+
+
+### N64->PC USB Communication
+TODO
+
+
+### PC->N64 USB Communication
 TODO
