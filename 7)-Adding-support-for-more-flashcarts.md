@@ -25,4 +25,20 @@ This is all that needs to be done, as now UNFLoader has enough information on ho
 
 
 ### N64 Side
-TODO
+First, open `usb.h` and add a relevant `CART_FLASHCARTNAME` macro using `#define` that references your cart. Much like on the PC side, the N64 USB library has a function called `usb_findcart` where each known cart type is tested individually, and if it passes, a global variable (`usb_cart`) gets assigned the `CART_FLASHCARTNAME` value. But due to how the library is written, the function pointers aren't assigned here and are instead in a switch statement in `usb_initialize` which use the value of the `usb_cart` variable to assign the pointers. The functions which you should create, relevant to your flashcart are:
+```c
+void usb_FLASHCARTNAME_write(int datatype, const void* data, int size); // Sends data to USB with the specific datatype and size
+u32  usb_FLASHCARTNAME_poll(); // Checks if there is incoming USB data, and places it in ROM space 
+void usb_FLASHCARTNAME_read(); // Reads 512 bytes of the USB data in ROM (offset by the value of the global variable usb_readblock) and places it in the global variable usb_buffer.
+```
+
+These functions should be assigned to the following function pointers:
+```c
+void (*funcPointer_write)(int datatype, const void* data, int size);
+u32  (*funcPointer_poll)();
+void (*funcPointer_read)();
+```
+
+As usual, it is up to you to implement the functions as you see fit, and you are free to make as many helper functions as you want, so long as the original function arguments remain unchanged. It is recommended that you have read the both [Section 1](1%29-How-UNFLoader-works) and [Section 2](2%29-How-the-USB-Library-works) of this wiki to fully understand the communication protocol.
+
+It is also up to you to ensure that the library is compatible with both libdragon and libultra. You should use `#if USE_OSRAW` to separate your code to work with either the `osPi` or `osPiRaw` functions of libultra, and `#ifdef LIBDRAGON` to separate your libdragon code from the libultra code.
