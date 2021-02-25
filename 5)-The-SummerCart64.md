@@ -12,7 +12,7 @@ After probing the connected devices with `FT_GetDeviceInfoList`, check if the de
 
 
 ### Detecting a SummerCart64 (N64 side)
-TODO
+Simply call `osPiReadIo`, reading from the Version Register located at `0x1E000008`. The connected device is a SummerCart64 if the returned value is equivalent to 0x53363461.
 
 
 ### Opening the SummerCart64's USB interface (PC side)
