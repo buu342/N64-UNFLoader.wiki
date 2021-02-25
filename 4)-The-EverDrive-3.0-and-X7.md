@@ -44,4 +44,4 @@ TODO
 
 
 ### PC->N64 USB Communication
-TODO
+Simply just `FT_Write` data to USB, as everything should be handled by the executing ROM.
