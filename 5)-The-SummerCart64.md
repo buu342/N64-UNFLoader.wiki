@@ -16,7 +16,7 @@ Simply call `osPiReadIo`, reading from the Version Register located at `0x1E0000
 
 
 ### Opening the SummerCart64's USB interface (PC side)
-TODO
+Open the deivce using `FT_Open`, resetting the device with `FT_ResetDevice` and setting it's timeouts to a large enough value (by default, 5000 miliseconds). Set the cart's latency timer to 0 with `FT_SetLatencyTimer`, and reset the bitmode to `0xFF` with `FT_SetBitMode`. Finally, it is recommended to purge the receive and transmission buffers with the use of the `FT_Purge` command with the mask `FT_PURGE_RX | FT_PURGE_TX`.
 
 
 ### The SummerCart64's USB protocol (PC side)
