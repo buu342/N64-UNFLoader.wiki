@@ -20,7 +20,7 @@ Open the deivce using `FT_Open`, resetting the device with `FT_ResetDevice` and 
 
 
 ### The SummerCart64's USB protocol (PC side)
-TODO
+The SummerCart64's USB protocol is documented in [usb_pc.v](https://github.com/Polprzewodnikowy/SummerCollection/blob/b2395a4726d4090e2a858d34b008c95ea71efb91/fw/rtl/usb/usb_pc.v), in the `Command ids` section. Commands can range from 4 bytes to 12, always starting with `C` `M` and `D`, followed by a character that represents the command you want to send. You only send the exact amount of bytes required by the specific command. Some commands require you to read from USB, which you must do so with `FT_Read`. Some commands send a 4 byte reply, which will contain the 3 bytes `C` `M` and `P`, followed by a 4th byte equivalent to character of the command you sent.
 
 
 ### Uploading a ROM via USB
