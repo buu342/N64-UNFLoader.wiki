@@ -36,7 +36,7 @@ To upload a ROM, the N64 must be turned off and the USB must be connected. The 6
 
 
 ### N64->PC USB Communication
-In order to send data to the connected PC, follow the instructions outlines in page 14 of the hardware specification document. For the `Block Type` value mentioned in `Param1/Result1`, simply use one of the DATATYPE values described in the previous chapter. The data sent by the 64Drive will be automatically formatted in the communication protocol used by UNFLoader (IE the 64Drive will send `DMA@` followed by the data header for you, meaning you will not need to append this data manually into what you send through USB).
+In order to send data to the connected PC, follow the instructions outlined in page 14 of the hardware specification document. For the `Block Type` value mentioned in `Param1/Result1`, simply use one of the DATATYPE values described in the previous chapter. The data sent by the 64Drive will be automatically formatted in the communication protocol used by UNFLoader (IE the 64Drive will send `DMA@` followed by the data header for you, meaning you will not need to append this data manually into what you send through USB).
 
 
 ### PC->N64 USB Communication
