@@ -1,10 +1,14 @@
 This page describes how the UNFLoader tool and USB library handles the SummerCart64 flash cart.
 
-TODO
+The SummerCart64 is a free and open source N64 flashcart created by polprzewodnikowy, fully available on his [GitHub repo](https://github.com/Polprzewodnikowy/SummerCollection). It features a very fast 480Mb/s USB FTDI chip, and works similarly to the 64Drive. 
+
+On the 64Drive, reads from cartridge space are mapped to SDRAM, meaning that you can use the `osPiRead` and `osPiWrite` functions to address the different cartridge interface devices.
+
+:warning: **All data (both sent and received) on the SummerCart64 must be 4 byte aligned.** UNFLoader and the USB library will automatically pad any data that doesn't fit this size requirement with zeroes.
 
 
 ### Detecting a SummerCart64 (PC side)
-TODO
+After probing the connected devices with `FT_GetDeviceInfoList`, check if the device description matches `"Arrow USB Blaster B"` and the ID matches `0x04036010`. If those two match, then the device *might* be the SummerCart. To be sure, you must open the device, read the EEPROM with `FT_EE_Read`, and confirm that the manufacturer matches the string `"Polprzewodnikowy"`.
 
 
 ### Detecting a SummerCart64 (N64 side)
