@@ -25,12 +25,12 @@ Once the key has been written, read from the register located at `0xBF800014`. T
 Writing to random registers is a bit of a risky thing, but it is how the ED is designed. Therefore, the EverDrive is checked last in the USB library in order to avoid crashing other flashcarts. In practice, writing to these addresses hasn't caused problems for the 64Drive, but the potential is always there...
 
 
-### The EverDrive's USB protocol (PC side)
-The EverDrive's USB protocol is implemented by the OS, and is only used before/during the ROM USB upload process. All commands begin with `'c'`, `'m'`, `'d'`, followed by a fourth byte which dictates the command (check the OS source code for a list of commands). Afterwards, 4 bytes are used for the address, 4 for the size, and 4 more for any extra arguments. 16 bytes must be always sent.
-
-
 ### Opening the EverDrive's USB interface (PC side)
 Open the deivce using `FT_Open`, resetting the device with `FT_ResetDevice` and setting it's timeouts to a large enough value (by default, 500 miliseconds). Finally, it is recommended to purge the receive and transmission buffers with the use of the `FT_Purge` command with the mask `FT_PURGE_RX | FT_PURGE_TX`.
+
+
+### The EverDrive's USB protocol (PC side)
+The EverDrive's USB protocol is implemented by the OS, and is only used before/during the ROM USB upload process. All commands begin with `'c'`, `'m'`, `'d'`, followed by a fourth byte which dictates the command (check the OS source code for a list of commands). Afterwards, 4 bytes are used for the address, 4 for the size, and 4 more for any extra arguments. 16 bytes must be always sent.
 
 
 ### Uploading a ROM via USB
