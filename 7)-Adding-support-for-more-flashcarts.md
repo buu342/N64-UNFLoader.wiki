@@ -23,6 +23,7 @@ For a practical example, look at the `device_set_everdrive` function and how it 
 
 This is all that needs to be done, as now UNFLoader has enough information on how to call and use your functions. It is now up to you to actually implement the open, sendrom, senddata, and close functions. These functions headers should not be modified in any way, as they exist to abstract the connected flashcart to the end user.
 
+If you choose to implement `FLASHCARTNAME_senddata` support for your device, it is recommended that you have read the both [Section 1](1%29-How-UNFLoader-works) and [Section 2](2%29-How-the-USB-Library-works) of this wiki to fully understand the communication protocol.
 
 ### N64 Side
 First, open `usb.h` and add a relevant `CART_FLASHCARTNAME` macro using `#define` that references your cart. Much like on the PC side, the N64 USB library has a function called `usb_findcart` where each known cart type is tested individually, and if it passes, a global variable (`usb_cart`) gets assigned the `CART_FLASHCARTNAME` value. But due to how the library is written, the function pointers aren't assigned here and are instead in a switch statement in `usb_initialize` which use the value of the `usb_cart` variable to assign the pointers. The functions which you should create, relevant to your flashcart are:
