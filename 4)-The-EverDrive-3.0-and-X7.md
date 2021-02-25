@@ -40,8 +40,9 @@ If you wish to change the savetype through USB, the save values must be appended
 
 
 ### N64->PC USB Communication
-TODO
+In order to send data to the connected PC, you can check out the source code to ED64-XIO in KRIKzz's git repo, specifically, the function `sysPI_wr` in [sys.c](https://github.com/krikzz/ED64/blob/master/ED64-XIO/src/sys.c), and `bi_reg_wr` + `bi_usb_wr` in [bios.c](https://github.com/krikzz/ED64/blob/master/ED64-XIO/src/bios.c).
 
 
 ### PC->N64 USB Communication
-Simply just `FT_Write` data to USB, as everything should be handled by the executing ROM.
+For an example of how to 
+On the PC side, simply just `FT_Write` data to USB as everything should be handled by the executing ROM.
