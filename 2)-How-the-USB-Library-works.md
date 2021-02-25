@@ -53,7 +53,7 @@ It was mentioned that the USB buffers are used for both reading and writing, whi
 
 
 ### The debug library
-The debug library abstracts the USB library further with a thread specific for USB I/O, and by providing a set of useful functions for parsing incoming  commands. By default, the USB thread has a really high priority, and does not yield until it is finished processing. If you use the debug library, there is little need to use the USB library. The following functions are available:
+The debug library abstracts the USB library further with a thread specific for USB I/O, and by providing a set of useful functions for parsing incoming  commands. By default, the USB thread has a really high priority, and does not yield until it is finished processing. Threads are not available in libdragon, thus the library will instead halt the program until finished. If you use the debug library, there is little need to use the USB library. The following functions are available:
 ```c
 // Initializes the debug and USB library.
 void debug_initialize();
