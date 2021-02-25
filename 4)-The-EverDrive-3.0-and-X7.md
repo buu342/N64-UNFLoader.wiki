@@ -9,10 +9,6 @@ Unlike the 64Drive, the EverDrive must first be booted into for USB functions to
 As of the 3.04 update, the EverDrive 3.0 and X7 do not have any major differences in their USB protocol. Originally, the two were completely different and code had to be written to handle both carts seperately, but that update has since then simplified it, making the 3.0's addresses and communication protocol match the X7's.
 
 
-### The EverDrive's USB protocol (PC side)
-The EverDrive's USB protocol is implemented by the OS, and is only used before/during the ROM USB upload process. All commands begin with `'c'`, `'m'`, `'d'`, followed by a fourth byte which dictates the command (check the OS source code for a list of commands). Afterwards, 4 bytes are used for the address, 4 for the size, and 4 more for any extra arguments. 16 bytes must be always sent.
-
-
 ### Detecting an EverDrive (PC side)
 Unlike the 64Drive, the EverDrive's `FT_DEVICE_LIST_INFO_NODE` doesn't not contain useful information, with the description being `"FT245R USB FIFO"` and the ID being `0x04036001`. Instead, we must send the `'t'` command (with the size, address and extra arguments being irrelevant). If the device replies back 16 bytes, with the third byte being an `'r'`, then an EverDrive is connected.
 
@@ -27,6 +23,10 @@ Unlike the 64Drive, the EverDrive does not feature a magic value which we can re
 
 Once the key has been written, read from the register located at `0xBF800014`. The return value should be `0xED640008` if a 3.0 is present, or `0xED640013` if an X7 is instead.
 Writing to random registers is a bit of a risky thing, but it is how the ED is designed. Therefore, the EverDrive is checked last in the USB library in order to avoid crashing other flashcarts. In practice, writing to these addresses hasn't caused problems for the 64Drive, but the potential is always there...
+
+
+### The EverDrive's USB protocol (PC side)
+The EverDrive's USB protocol is implemented by the OS, and is only used before/during the ROM USB upload process. All commands begin with `'c'`, `'m'`, `'d'`, followed by a fourth byte which dictates the command (check the OS source code for a list of commands). Afterwards, 4 bytes are used for the address, 4 for the size, and 4 more for any extra arguments. 16 bytes must be always sent.
 
 
 ### Opening the EverDrive's USB interface (PC side)
