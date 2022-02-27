@@ -17,6 +17,7 @@ When UNFLoader starts, it calls the function `device_find` (located in `device.c
 ```c
 void (*funcPointer_open)(ftdi_context_t*); // Should be device_open_FLASHCARTNAME
 void (*funcPointer_sendrom)(ftdi_context_t*, FILE *file, u32 size); // Should be device_sendrom_FLASHCARTNAME
+bool (*funcPointer_testdebug)(ftdi_context_t*); // Should be device_testdebug_FLASHCARTNAME
 void (*funcPointer_senddata)(ftdi_context_t*, int datatype, char *data, u32 size); // Should be device_senddata_FLASHCARTNAME
 void (*funcPointer_close)(ftdi_context_t*); // Should be device_close_FLASHCARTNAME
 ```
