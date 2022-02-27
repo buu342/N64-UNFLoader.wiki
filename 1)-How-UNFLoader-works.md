@@ -5,27 +5,30 @@ UNFLoader starts by detecting the connected flashcart and then assigns function 
 UNFLoader provides the following functions (located in `device.h`) to abstract different processes of flashcart USB communication:
 ```cpp
 // Finds what cart is connected via USB and initializes the function pointers
-void  device_find(int automode);
+void device_find(int automode);
 
 // Opens the USB pipeline
-void  device_open();
+void device_open();
 
 // Sends a ROM via USB given a filepath
-void  device_sendrom(char* rompath);
+void device_sendrom(char* rompath);
+
+// Checks whether this flashcart can use debug mode
+bool device_testdebug(char* rompath);
 
 // Uploads arbitrary data to the connected flashcart (More on this later)
-void  device_senddata(int datatype, char* data, u32 size);
+void device_senddata(int datatype, char* data, u32 size);
 
 // Checks if the USB pipeline is open
-bool  device_isopen();
+bool device_isopen();
 
 // Closes the USB pipeline
-void  device_close();
+void device_close();
 ```
 
 
 ### Debug mode
-If the `-d` argument is provided to UNFLoader during intialization, once a ROM is uploaded to a flashcart, UNFLoader enters `debug mode`. In this state, the tool enters an loop where it periodically calls the `FT_GetQueueStatus` function to detect incoming data. This is handled by the `debug_main` function in `debug.cpp`.
+If the `-d` argument is provided to UNFLoader during intialization, once a ROM is uploaded to a flashcart, UNFLoader enters `debug mode`. In this state, the tool enters an loop where it periodically calls the `FT_GetQueueStatus` function to detect incoming data. This is handled by the `debug_main` function in `debug.cpp`. In order to access debug mode, `device_testdebug` must return true. Whether it does will depend on the flashcart or potentially its firmware.
 
 
 ### Communication protocol
