@@ -6,6 +6,7 @@ First, it is recommended that a new cpp source and header file be created which 
 bool device_test_FLASHCARTNAME(ftdi_context_t* cart, int index); // Checks whether the connected flashcart is FLASHCARTNAME
 void device_open_FLASHCARTNAME(ftdi_context_t* cart); // Opens the USB pipeline
 void device_sendrom_FLASHCARTNAME(ftdi_context_t* cart, FILE *file, u32 size); // Sends the ROM to the flashcart
+bool device_testdebug_FLASHCARTNAME(ftdi_context_t* cart); // Checks whether debug mode can be used with this flashcart
 void device_senddata_FLASHCARTNAME(ftdi_context_t* cart, int datatype, char* data, u32 size); // Sends arbitrary data to the flashcart via USB
 void device_close_FLASHCARTNAME(ftdi_context_t* cart); // Closes the USB pipeline
 ```
