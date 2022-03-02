@@ -10,7 +10,7 @@ As of the 3.04 update, the EverDrive 3.0 and X7 do not have any major difference
 
 
 ### Detecting an EverDrive (PC side)
-Unlike the 64Drive, the EverDrive's `FT_DEVICE_LIST_INFO_NODE` doesn't not contain useful information, with the description being `"FT245R USB FIFO"` and the ID being `0x04036001`. Instead, we must send the `'t'` command (with the size, address and extra arguments being irrelevant). If the device replies back 16 bytes, with the third byte being an `'r'`, then an EverDrive is connected.
+Unlike the 64Drive, the EverDrive's `FT_DEVICE_LIST_INFO_NODE` does not contain useful information, with the description being `"FT245R USB FIFO"` and the ID being `0x04036001`. Instead, we must send the `'t'` command (with the size, address and extra arguments being irrelevant). If the device replies back 16 bytes, with the third byte being an `'r'`, then an EverDrive is connected.
 
 
 ### Detecting a EverDrive (N64 side)
