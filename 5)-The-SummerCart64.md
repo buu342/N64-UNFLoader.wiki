@@ -1,6 +1,6 @@
 This page describes how the UNFLoader tool and USB library handles the SummerCart64 flash cart.
 
-The SummerCart64 is a free and open source N64 flashcart created by polprzewodnikowy, fully available on his [GitHub repo](https://github.com/Polprzewodnikowy/SummerCollection). It features a very fast 480Mb/s USB FTDI chip, and works similarly to the 64Drive. The besides the source code for the hardware and firmware, your only other source for the USB protocol is this very repository (UNFLoader, that is), as the cart's developer uses UNFLoader for USB.
+The SummerCart64 is a free and open source N64 flashcart created by polprzewodnikowy, fully available on his [GitHub repo](https://github.com/Polprzewodnikowy/SummerCollection). It features a very fast 480Mb/s USB FTDI chip, and works similarly to the 64Drive. Besides the source code for the hardware and firmware, your only other source for the USB protocol is this very repository (UNFLoader, that is), as the cart's developer uses UNFLoader for USB.
 
 On the SummerCart64, reads from cartridge space are mapped to SDRAM, meaning that you can use the `osPiRead` and `osPiWrite` functions to address the different cartridge interface devices.
 
