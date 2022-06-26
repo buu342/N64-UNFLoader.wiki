@@ -11,7 +11,7 @@ void device_find(int automode);
 void device_open();
 
 // Sends a ROM via USB given a filepath
-void device_sendrom(char* rompath);
+void device_sendrom();
 
 // Checks whether this flashcart can use debug mode
 bool device_testdebug(char* rompath);
