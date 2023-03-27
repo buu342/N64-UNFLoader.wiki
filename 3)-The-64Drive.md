@@ -46,6 +46,8 @@ The hardware spec claims that you can arm the buffer with any size you want, so 
 
 Another thing the hardware spec claims is that the armed buffer can by any size larger than 8MB, and while this is true, in practice, any data that is larger than 512 bytes (which is the internal USB buffer's size) has a high chance to get mangled (bytes can go missing, swap places, etc...). This is because the 4 byte alignment is misleading. As soon as the data is larger than 512 bytes, **you must align it to 512 bytes**.
 
+Another interesting point, but the arming size must be larger than zero, otherwise the 64Drive will hang.
+
 
 ### Important note about PC->N64 data
 If you try running [example 3](../tree/master/Examples#3-raw-usb-reading) on the 64Drive, you might notice that sometimes, the things you send do not get echoed back, but [example 4](../tree/master/Examples#4-command-interpreter) works perfectly fine.
