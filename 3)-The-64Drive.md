@@ -44,7 +44,7 @@ On page 13 of the hardware spec, the process for arming the USB FIFO to receive 
 
 The hardware spec claims that you can arm the buffer with any size you want, so long as you repeatedly rearm the USB to service the rest of the incoming data. However, in practice, the 64Drive will lock up if the size of the data is larger than the armed buffer.
 
-Another thing the hardware spec claims is that the armed buffer can by any size larger than 8MB, and while this is true, in practice, any data that is larger than 512 bytes (which is the internal USB buffer's size) has a high chance to get mangled (bytes can go missing, swap places, etc...). This is because the 4 byte alignment is misleading. As soon as the data is larger than 512 bytes, **you must align it to 512 bytes**.
+Another thing the hardware spec claims is that the armed buffer can by any size larger than 8MB, and while this is true, in practice, any data that is larger than 512 bytes (which is the internal USB buffer's size) has a high chance to get mangled (bytes can go missing, swap places, etc...). This is because the 4 byte alignment is misleading. As soon as the data is larger than 512 bytes, **you must align it to 512 bytes**. Also, if the data is larger than 512 bytes, due to a 64Drive bug **you must append an extra 512 bytes as a safety buffer**, as the 64Drive will consistently miss the first 8 bytes it attempts to read from the last 512 byte chunck.
 
 Another interesting point, but the arming size must be larger than zero, otherwise the 64Drive will hang.
 
