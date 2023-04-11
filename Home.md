@@ -6,14 +6,13 @@ These pages document useful information about the UNFLoader tool, the libraries,
 
 For simplification of the documentation process, the pages were ordered in a specific way and it is recommended that you read the pages in the order they are numbered (as subsequent entries build on knowledge from the last ones). The chapters are short and will give you a very good overview of the program and libraries.
 
-UNFLoader utilizes [the D2XX driver](https://www.ftdichip.com/Drivers/D2XX.htm) created by FTDI. A [programmers guide](https://www.ftdichip.com/Support/Documents/ProgramGuides/D2XX_Programmer's_Guide(FT_000071).pdf) is available if needed. If modifying the UNFLoader tool, it is recommended to become familiar with the FTD2XX library.
-
-As a primarily libultra user, you might see me reference a few functions that you might not be familiar with if you use libdragon. Here's a handy dandy table to help you quickly convert between them:
-| **libultra** | **libdragon** |
-|--------------|---------------|
-|`osPiReadIo`|`io_read`|
-|`osPiWriteIo`|`io_write`|
-|`osPiStartDma`|`dma_read` or `dma_write`, depending on whether `OS_READ` or `OS_WRITE` is used|
-|`osWritebackDCache`|`data_cache_hit_writeback`|
-|`osInvalDCache`|`data_cache_hit_invalidate`|
-|`osWritebackDCacheAll`|`data_cache_hit_writeback_invalidate`|
+There are two competing SDKs for the N64, libultra and libdragon. To make the code nicer to read, the low level IO functions provided by the SDK have been wrapped into their own custom functions. These functions will be referenced throughout the wiki so it will help to be familiar with them. Here's a handy dandy table to help you quickly convert between the USB library's implementation and your SDK's:
+|**USB Library** | **libultra** | **libdragon** |
+|----------------|--------------|---------------|
+|`usb_io_read`|`osPiReadIo`|`io_read`|
+|`usb_io_write`|`osPiWriteIo`|`io_write`|
+|`usb_dma_read`|`osPiStartDma` with `OS_READ`|`dma_read`|
+|`usb_dma_write`|`osPiStartDma` with `OS_WRITE`|`dma_write`|
+|No wrapper exists|`osWritebackDCache`|`data_cache_hit_writeback`|
+|No wrapper exists|`osInvalDCache`|`data_cache_hit_invalidate`|
+|No wrapper exists|`osWritebackDCacheAll`|`data_cache_hit_writeback_invalidate`|
