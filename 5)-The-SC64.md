@@ -1,20 +1,21 @@
-This page describes how the UNFLoader tool and USB library handles the SummerCart64 flash cart.
+This page describes how the UNFLoader tool and USB library handles the SC64 flashcart.
 
-The SummerCart64 is a free and open source N64 flashcart created by polprzewodnikowy, fully available on his [GitHub repo](https://github.com/Polprzewodnikowy/SummerCollection). It features a very fast 480Mb/s USB FTDI chip, and works similarly to the 64Drive. Besides the source code for the hardware, firmware, and the sc64 loader, your only other source for the USB protocol is this very repository (UNFLoader, that is), as the cart's developer uses UNFLoader as well.
+The SC64 (previously known as SummerCart64) is a free and open source N64 flashcart created by Polprzewodnikowy, fully available on his [GitHub repo](https://github.com/Polprzewodnikowy/SummerCart64). It features a very fast 480Mb/s USB FTDI chip, and works similarly to the 64Drive. Besides the source code for the hardware, firmware, and the sc64deployer PC app, your only other source for the USB protocol is this very repository (UNFLoader, that is), as the cart's developer wrote support for it himself.
 
-On the SummerCart64, reads from cartridge space are mapped to SDRAM, meaning that you can use the `usb_io_read` and `usb_io_write` functions to address the different cartridge interface devices.
+On the SC64, reads from cartridge space are mapped to SDRAM, meaning that you can use the `usb_io_read` and `usb_io_write` functions to address the different cartridge interface devices.
 
 UNFLoader implemented SC64 communication using the [D2XX FTDI library](https://ftdichip.com/drivers/d2xx-drivers/).
 
-:information_source: The SummerCart64 has no byte alignment requirements.
+:information_source: The SC64 has no byte alignment requirements.
 
 
-### Detecting a SummerCart64 (PC side)
-After probing the connected devices, check if the device description matches `"SC64"` and the ID matches `0x04036014`. If those two match, then the device is a SummerCart. To be sure, you can open the device, read the EEPROM with `FT_EE_Read`, and confirm that the manufacturer matches the string `"Polprzewodnikowy"`.
+### Detecting a SC64 (PC side)
+
+After probing the connected devices, check if the device description matches `"SC64"` and the ID matches `0x04036014`. If those two match, then the device is probably a SC64. To be sure, you need to open device and send `IDENTIFIER_GET` command to get response.
 
 
-### Detecting a SummerCart64 (N64 side)
-Simply call `usb_io_read`, reading from the Version Register located at `0x1E000008`. The connected device is a SummerCart64 if the returned value is equivalent to `0x53363461`.
+### Detecting a SC64 (N64 side)
+To detect flashcart presence you need to unlock register access first. Refer to the `usb_findcart()` function in `usb.c` for correct order and values for unlocking process. After successful unlocking you can read `IDENTIFIER` register located at address `0x1FFF000C` that should return value `0x53437632` ("SCv2" in ASCII encoding).
 
 
 ### Opening the SummerCart64's USB interface (PC side)
