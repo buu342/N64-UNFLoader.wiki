@@ -41,6 +41,8 @@ bool device_isopen();
 DeviceError device_close();
 ```
 
+:information_source: The `device.cpp` + `device.h` files, and the subsequent cart specific `device_x.cpp` + `device_x.h` files are completely independent and can be taken wholesale and used in other C++ projects by you. Like this, you don't need to worry about writing your own implementation of the UNFLoader protocol.
+
 
 ### Debug mode
 If the `-d` argument is provided to UNFLoader during intialization, once a ROM is uploaded to a flashcart, UNFLoader enters `debug mode`. In this state, the tool enters an loop where it periodically calls the `device_receivedata` function to detect incoming data. This is handled by the `debug_main` function in `debug.cpp`. In order to access debug mode, `device_testdebug` must return `DEVICEERR_OK`. Whether it does will depend on the flashcart or potentially its firmware.
