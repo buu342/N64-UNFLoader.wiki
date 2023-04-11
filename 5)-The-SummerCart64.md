@@ -26,7 +26,7 @@ The SummerCart64's USB protocol is documented in [usb_pc.v](https://github.com/P
 
 
 ### Uploading a ROM via USB
-The USB upload process is done with the system turned off. The SummerCart64 has access to the IO pin that holds the switch on the voltage rail of the 4300, thus it can reset the console through USB. The upload process is quite intensive, so if you wish see how it's done, check out the `device_sendrom_sc64` function in this repo's [device_sc64.cpp](../tree/master/UNFLoader/device_sc64.cpp).
+The USB upload process is done with the system turned on. The SummerCart64 has access to the IO pin that holds the switch on the voltage rail of the 4300, thus it can reset the console through USB. The upload process is quite intensive, so if you wish see how it's done, check out the `device_sendrom_sc64` function in this repo's [device_sc64.cpp](../tree/master/UNFLoader/device_sc64.cpp).
 
 
 ### N64->PC USB Communication
