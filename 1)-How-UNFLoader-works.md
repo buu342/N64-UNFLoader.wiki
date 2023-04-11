@@ -89,6 +89,8 @@ As future proofing, this packet is sent so that, if there are significant commun
 * 2 bytes which contain the USB protocol version
 * 2 bytes which contain the heartbeat version (so that the tool can handle changes to this packet's format in the future). 
 
+Any changes to the protocol are described in each flashcart's specific chapter.
+
 
 ### Sending data in Debug Mode
 
@@ -102,4 +104,4 @@ There is no checksum in place to detect the authenticity of the data. This might
 
 
 ---
-> [1] The CMP signal is currently not used when uploading arbitrary data to the 64Drive. The reason for this is explained in the 64Drive chapter.
+> [1] While this is the usual format for packing data, the actual implementation on a per flashcart basis can change. Therefore you should look at each cart's specific page so that you can be aware of any potential caveats with the data packet.
