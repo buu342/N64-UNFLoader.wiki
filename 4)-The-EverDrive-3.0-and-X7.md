@@ -54,8 +54,12 @@ The EverDrive does not have a standard USB communication protocol, therefore, if
 
 :warning: The packet should be aligned to the nearest 2 bytes, so append a zero at the end of `CMPH` if needed. 
 
+:bangbang: Prior to Version 2 of the USB protocol the data was 16 byte aligned instead. If you read a heartbeat packet, then you know that you are dealing with V2 of the protocol and that you should read to the nearest 2 bytes. If you did not receive a heartbeat packet from the N64 at all, assume that the ROM is using the old version of the protocol (that is, 16 byte alignment).
+
 
 ### PC -> N64 USB Communication
 On the PC side, simply just write data to USB as everything should be handled by the executing ROM. The EverDrive does not have a standard USB communication protocol, therefore, if you want your code to be compatible with UNFLoader, you must append the `DMA@` header to the start of your data, and the `CMPH` signal to the end. The **data itself** should be aligned to the nearest 2 bytes (not after the `CMPH` signal like during N64 -> PC communication, to the end of the data itself). The USB library will ignore the extra byte of padding as it knows the real size of the data from the data header included after the `DMA@` packet.
 
 In order to read the USB buffer on the N64, you can check out the source code to ED64-XIO in KRIKzz's git repo, specifically, the function `sysPI_rd` in [sys.c](https://github.com/krikzz/ED64/blob/master/ED64-XIO/src/sys.c), and `bi_reg_rd` + `bi_usb_rd` in [bios.c](https://github.com/krikzz/ED64/blob/master/ED64-XIO/src/bios.c).
+
+:bangbang: Prior to Version 2 of the USB protocol the data was 512 byte aligned instead. If you read a heartbeat packet, then you know that you are dealing with V2 of the protocol and that you should read to the nearest 2 bytes. If you did not receive a heartbeat packet from the N64 at all, assume that the ROM is using the old version of the protocol (that is, 512 byte alignment).
