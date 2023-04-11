@@ -18,7 +18,7 @@ After probing the connected devices, check if the device description matches `"S
 To detect flashcart presence you need to unlock register access first. Refer to the `usb_findcart()` function in `usb.c` for correct order and values for unlocking process. After successful unlocking you can read `IDENTIFIER` register located at address `0x1FFF000C` that should return value `0x53437632` ("SCv2" in ASCII encoding).
 
 
-🚨 Caution: everything below is outdated 🚨
+🚨 **Caution: everything below is outdated** 🚨
 
 
 ### Opening the SummerCart64's USB interface (PC side)
