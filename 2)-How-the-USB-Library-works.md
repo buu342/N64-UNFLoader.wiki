@@ -1,4 +1,4 @@
-The USB library exists to allow communication between UNFLoader and the ROM running on the Nintendo 64. It too provides functions for reading and writing data from/to USB by abstracting away which cart the ROM is running on. The USB library is designed to be as raw as possible, abstracting away only what's necessary. As a result, a debug library is also supplied, which is a practical implementation of the USB library which properly deals with coordinating the data coming in and out, as well as providing some useful features like a fault handler.
+The USB library exists to allow communication between UNFLoader and the ROM running on the Nintendo 64. It too provides functions for reading and writing data from/to USB by abstracting away which cart the ROM is running on. The USB library is designed to be as raw as possible, abstracting away only what's necessary. As a result, a debug library is also supplied, being a practical implementation of the USB library which properly deals with coordinating the data coming in and out, as well as providing some useful features like a fault handler.
 
 
 ### How the USB library abstracts the different flashcarts
@@ -28,6 +28,12 @@ void usb_rewind(int nbytes);
 // Purges the incoming USB data
 void usb_purge();
 
+// Checks if the USB timed out recently
+char usb_timedout();
+
+// Sends a heartbeat packet to the PC
+void usb_sendheartbeat();
+
 // Use these to conveniently read the data header from usb_poll()
 #define USBHEADER_GETTYPE(header)
 #define USBHEADER_GETSIZE(header)
@@ -41,7 +47,7 @@ The communication protocol used by the USB library is exactly the same as UNFLoa
 ### How is data stored?
 It was mentioned in the previous chapter that the USB library accepts up to 8MB of incoming USB data. How is this possible when the N64 only has 4-8MB of RAM? The answer is that the data is actually stored in ROM, because these flashcarts all have volatile ROM (otherwise, we wouldn't be able to upload via USB). The data is placed in the last megabytes of ROM, with a default size of 1MB (which can be increased/decreased by modifying `usb.h`). This means that, by default, your ROM can only be up to 63MB in size, as the last MB is reserved for the USB buffer. Increasing the size of the USB buffer means you get less ROM. This buffer is used for both USB reading **and** USB writing. 
 
-:warning: The CMP signal and data header is not stored along with the data in ROM, therefore you do not need to worry about skipping 8 bytes when calling `usb_read` for the first time, nor about skipping the last 4 for the CMP signal.
+:warning: The CMP signal and data header is not stored along with the data in ROM, therefore you do not need to worry about skipping 8 bytes when calling `usb_read` for the first time, nor about skipping the last 4 for the CMP signal. The library is designed to abstract the low level IO from you.
 
 When it comes to reading files appended in commands, the library **does not** abstract this, which means that you will read the '@' symbols and will need to deal with the data accordingly. 
 
@@ -50,6 +56,12 @@ The `usb_poll` function doesn't actually just tell you if there's incoming data.
 
 ### Concurrency
 It was mentioned that the USB buffers are used for both reading and writing, which brings up the problem of concurrency. If you're reading from the USB buffers and you want to write to USB, the bytes you are reading can get overwritten by what you're writing. As a result (and because some flashcarts cannot write to USB if there is data that needs to be read first), the library was designed so that it prioritizes reading from USB. This means, the `usb_write` function **will silently fail** unless `usb_poll` returns `0` (which means there is no data to read). 
+
+
+### Heartbeat
+As UNFLoader can have protocol changes in the future, it is important for the PC side tool to know what version to expect. Therefore, the `usb_sendheartbeat()` is called as soon as the USB is initialized on the N64 side. 
+
+But because UNFLoader supports asynchronous communication (as in, data sending is dropped if no one is able to consume the packet on the PC side), how can the PC side tool know what version to expect if it doesn't receive that first packet? This specific implementation detail is left to the user (for instance, you can choose to send the packet every 5 seconds). On the Debug library, `usb_timedout` is used to check if a timeout happened recently, and if so, a heartbeat packet will be sent before any other data.
 
 
 ### The debug library
