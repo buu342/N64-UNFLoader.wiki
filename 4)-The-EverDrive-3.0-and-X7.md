@@ -46,6 +46,8 @@ If the ROM is less than 1MB, the `c` command with `0x10000000` and `0x100000 + 4
 
 If you wish to change the savetype through USB, the save values must be appended to the ROM itself (It is recommended that you make a copy of the ROM and upload the copy, so that you can modify the header without affecting the original ROM). To do so, modify byte `0x3C` with `0x45` (ASCII value for `E`) and modify byte `0x3D` with `0x44` (ASCII value for `D`). This tells the EverDrive that the ROM will contain extra information in the offset `0x3F`. The high nibble will represent which save type to use (The full table of values can be accessed [here](https://github.com/N64-tools/ED64/blob/develop/docs/rom_config_database.md), while the low nibble with represent whether to use the Real Time Clock or not (`0x01` for `true`, `0x00` for `false`. Using the value `0x02` will state that your ROM is region free). Once the save value has been set, you must send 256 bytes with the filename that will be used to store the save file in. The filename should preferably match your ROM, and should not have an extension attached. The save file will only be created if any save data is actually made.
 
+:warning: ROMS should be padded to the nearest 512 bytes before uploading. Failure to do so can result in weird execution behaviour.
+
 
 ### N64 -> PC USB Communication
 In order to send data to the connected PC, you can check out the source code to ED64-XIO in KRIKzz's git repo, specifically, the function `sysPI_wr` in [sys.c](https://github.com/krikzz/ED64/blob/master/ED64-XIO/src/sys.c), and `bi_reg_wr` + `bi_usb_wr` in [bios.c](https://github.com/krikzz/ED64/blob/master/ED64-XIO/src/bios.c). Make sure that you 16 byte align all data before sending it.
