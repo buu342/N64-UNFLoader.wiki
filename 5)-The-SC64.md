@@ -10,7 +10,6 @@ UNFLoader implemented SC64 communication using the [D2XX FTDI library](https://f
 
 
 ### Detecting a SC64 (PC side)
-
 After probing the connected devices, check if the device description matches `"SC64"` and the ID matches `0x04036014`. If those two match, then the device is probably a SC64. To be sure, you need to open device and send `IDENTIFIER_GET` command to get response.
 
 
@@ -18,8 +17,8 @@ After probing the connected devices, check if the device description matches `"S
 To detect flashcart presence you need to unlock register access first. Refer to the `usb_findcart()` function in `usb.c` for correct order and values for unlocking process. After successful unlocking you can read `IDENTIFIER` register located at address `0x1FFF000C` that should return value `0x53437632` ("SCv2" in ASCII encoding).
 
 
-### The SummerCart64's USB protocol (PC side)
-The SummerCart64's USB protocol is documented in [usb_pc.v](https://github.com/Polprzewodnikowy/SummerCollection/blob/b2395a4726d4090e2a858d34b008c95ea71efb91/fw/rtl/usb/usb_pc.v), in the `Command ids` section. Commands are always 12 bytes big and start with `C` `M` and `D`, followed by a character that represents the command you want to send. The next 8 bytes are reserved for arguments. Some commands require you to write more than 8 bytes of arguments, so you should do so after sending the command header. Some commands send an 8 byte reply, which will contain the 3 bytes `CMP`, `ERR`, or `PKT`, and the fourth byte with the command you replied with. The last 4 bytes contain the size of the incoming reply, which you should read from USB and handle accordingly.
+### The SC64's USB protocol (PC side)
+The SC64's USB protocol is documented in [usb.c](hhttps://github.com/Polprzewodnikowy/SummerCart64/blob/248feb94e802c173742c9401784e6a1004d3efe6/sw/controller/src/usb.c). Commands are always 12 bytes big and start with `C` `M` and `D`, followed by a character that represents the command you want to send. The next 8 bytes are reserved for arguments. Some commands require you to write more than 8 bytes of arguments, so you should do so after sending the command header. Some commands send an 8 byte reply, which will contain the 3 bytes `CMP`, `ERR`, or `PKT`, and the fourth byte with the command you replied with. The last 4 bytes contain the size of the incoming reply, which you should read from USB and handle accordingly.
 
 
 ### Opening the SummerCart64's USB interface (PC side)
@@ -41,18 +40,17 @@ Setting the save type is just a matter of sending config command (`C`) with the 
 
 You can now start uploading the ROM with the write command (`'M'`), first argument being the offset, and the second argument being the size of the incoming chunk. You call this multiple times in a loop until the ROM is uploaded in its entirety.
 
-To finalize, if your ROM required SRAM saving, then you must send the config command (`C`) with `2` as the first argument (To enable shadow memory) and `1` as the second. You can then upload the last missing bytes of the ROM using the write command. Similarly, if your ROM is larger than 64MB, you must enable extended address mode with the config command (`C`), using `14` as the first argument (to enable extended address mode) and `1` as the second. Afterwards, you can upload the last missing bytes of the ROM using the write command. This must be done in this order because [reason here].
+To finalize, if your ROM required SRAM saving, then you must send the config command (`C`) with `2` as the first argument (To enable shadow memory) and `1` as the second. Afterwards, send the flash wait command (`p`) with `0` and `0`, and receive the 4 byte response which tells you the erase block size. Once received, in a loop send the erase block command (`P`) with the offset as the first argument and `0` as the second, followed by the write command to upload the given block of ROM. Finish by sending the wait command once more. 
 
-
-🚨 **Caution: everything below is outdated** 🚨
+Similarly, if your ROM is larger than 64MB, you must enable extended address mode with the config command (`C`), using `14` as the first argument (to enable extended address mode) and `1` as the second. Afterwards, you perform all the steps you would've done after sending the config command (`C`). This must be done in this order because the memory space is not contiguous (you can enable shadow/extend address before uploading the ROM, but way might be more legible).
 
 ### N64 -> PC USB Communication
-In order to send data to the connected PC, check out UNFLoader USB Library's [usb.c](../tree/master/USB%2BDebug%20Library/usb.c), specifically, the `usb_sc64_write` function. Make sure that you 4 byte align all data before sending it.
+In order to send data to the connected PC, check out UNFLoader USB Library's [usb.c](../tree/master/USB%2BDebug%20Library/usb.c), specifically, the `usb_sc64_write` function.
 
-The SummerCart64 does not have a standard USB communication protocol, therefore, if you want your code to be compatible with UNFLoader, you must append the `DMA@` header to the start of your data, and the `CMPH` signal to the end.
+As outlined previously, the SC64 has its own USB protocol, so it is your duty to then format the data in a way that UNFLoader can handle. The SC64's implementation does not use the `DMA@` or `CMPH` part of the protocol, opting only for the UNFLoader data header. 
 
 
 ### PC -> N64 USB Communication
-In order to write data to USB on the PC, check out the `device_senddata_sc64` function in UNFLoader's [device_sc64.cpp](../tree/master/UNFLoader/device_sc64.cpp). The SummerCart64 does not have a standard USB communication protocol, therefore, if you want your code to be compatible with UNFLoader, you must append the `DMA@` header to the start of your data, and the `CMPH` signal to the end.
+In order to write data to USB on the PC, check out the `device_senddata_sc64` function in UNFLoader's [device_sc64.cpp](../tree/master/UNFLoader/device_sc64.cpp). The SC64 does not have a standard USB communication protocol, therefore, it is up to you to format the data in a way that UNFLoader can handle. The SC64's implementation does not use the `DMA@` or `CMPH` part of the protocol, opting only for the UNFLoader data header. 
 
 In order to read the USB buffer on the N64, you can check out UNFLoader USB Library's [usb.c](../tree/master/USB%2BDebug%20Library/usb.c) `usb_sc64_poll` and `usb_sc64_read` function.
