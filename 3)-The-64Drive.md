@@ -12,6 +12,7 @@ UNFLoader implemented 64Drive communication using the [D2XX FTDI library](https:
 ### Differences between Hardware 1 and 2 revisions
 HW1 runs in Asynchronous mode while HW2 runs in Synchronous mode. For USB communication, HW2 features a mode called "Extended Address", which allows the 64Drive to support ROMs up to 256MB in size. This functionality, while convenient (since ROM space would not be eaten by the USB buffers), has not been put to use in UNFLoader.
 
+The HW2 also supports a few more features than the HW1, such as extended mode addressing.
 
 ### Detecting a 64Drive (PC side)
 After probing the connected devices, it is a matter of comparing the `Description` and `ID` values to see if they match up with any of the following:
