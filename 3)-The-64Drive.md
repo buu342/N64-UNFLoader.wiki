@@ -34,7 +34,7 @@ As explained in the hardware spec, the 64Drive uses a command based protocol for
 
 
 ### Uploading a ROM via USB
-To upload a ROM, the N64 must be turned off and the USB must be connected. The 64Drive does not set the CIC and save types by default, and therefore these must be sent with the `0x72` and `0x70` commands respectively. The `0x20` command is then used to upload the ROM itself, providing the ROM chunk size and the offset in SDRAM to store it in. After every command, the 64Drive will reply with 3 bytes containing `CMP` and the last byte with the command (so if you sent `0x20`, you will receive `CMP` + `0x20`).
+To upload a ROM, the N64 must be turned off and the USB must be connected. The 64Drive does not set the CIC and save types by default, and therefore these must be sent with the `0x72` and `0x70` commands respectively (setting the CIC is not required for HW1, but it is for HW2). The `0x20` command is then used to upload the ROM itself, providing the ROM chunk size and the offset in SDRAM to store it in. After every command, the 64Drive will reply with 3 bytes containing `CMP` and the last byte with the command (so if you sent `0x20`, you will receive `CMP` + `0x20`).
 
 :warning: ROMS should be padded to the nearest 512 bytes before uploading, and then an extra 512 bytes should be appended to the end as a safety buffer. Failure to do so can result in the last 512 bytes of the ROM getting corrupted.
 
