@@ -14,6 +14,7 @@ HW1 runs in Asynchronous mode while HW2 runs in Synchronous mode. For USB commun
 
 The HW2 also supports a few more features than the HW1, such as extended mode addressing.
 
+
 ### Detecting a 64Drive (PC side)
 After probing the connected devices, it is a matter of comparing the `Description` and `ID` values to see if they match up with any of the following:
 |     | Description (String) | ID (DWORD) |
