@@ -104,6 +104,9 @@ As future proofing, this packet is sent so that, if there are significant commun
 
 Any changes to the protocol are described in each flashcart's specific chapter.
 
+#### DATATYPE_RDBPACKET
+
+The incoming packet is meant to be sent to a separate remote debugger. Currently, UNFLoader only supports communication with GDB (and programs which utilize its protocol). RDB packets **are not ready to be sent to GDB as is** because they do not contain the `+$` and `#XX` characters expected in GDB's Remote Serial Protocol. These are manually appended to the received data by UNFLoader before being sent to GDB. 
 
 ### Sending data in Debug Mode
 
