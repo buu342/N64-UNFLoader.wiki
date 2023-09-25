@@ -75,13 +75,24 @@ The data header provides two important chunks of information. The first byte of 
 
 // Tells UNFLoader what version of the communication protocol the USB library is using
 #define DATATYPE_HEARTBEAT  0x05
+
+// Used for Remote Debugger Communication
+#define DATATYPE_RDBPACKET  0x06
 ```
 
 Clarification on data types below:
 
 #### DATATYPE_HEADER
 
-The `DATATYPE_HEADER` type exists to allow the N64 to describe the data it's about to send in the next USB data block in more detail. For instance, a framebuffer can be of an arbitrary size (such as 320x240 for NTSC and 320×288 for PAL) and bit depth (16 bits or 32 bits). Because of this, before sending a data block with `DATATYPE_SCREENSHOT`, a `DATATYPE_HEADER` data block is sent first, containing 16 bytes of data (4 with `DATATYPE_SCREENSHOT` so that we know the next incoming block is a framebuffer, 4 for the width in pixels, 4 for the height in pixels, and another 4 with the bit depth). You can use this header data type to assist you when sending complex data through USB.
+The `DATATYPE_HEADER` type exists to allow the N64 to describe the data it's about to send in the next USB data block in more detail. You can use this header data type to assist you when sending complex data through USB.
+
+##### DATATYPE_SCREENSHOT
+
+A framebuffer can be of an arbitrary size (such as 320x240 for NTSC and 320×288 for PAL) and bit depth (16 bits or 32 bits). Because of this, before sending a data block with `DATATYPE_SCREENSHOT`, a `DATATYPE_HEADER` data block is sent first, containing 16 bytes of data (4 with `DATATYPE_SCREENSHOT` so that we know the next incoming block is a framebuffer, 4 for the width in pixels, 4 for the height in pixels, and another 4 with the bit depth). 
+
+##### DATATYPE_RDBPACKET
+
+Due to the small footprint of the debug library, RDB packets may sometimes not fit in a small buffer (for instance, if GDB requests all registers from the N64, a total of 72 64-bit registers needs to be sent (That's over a kilobyte of data)). As a result, an 8 bytes `DATATYPE_HEADER` packet is sent so that UNFLoader can combine packets before finally sending them over to the remote debugger. The first 4 bytes contain `DATATYPE_RDBPACKET` so that we know the incoming data is an RDB packet, and the last 4 bytes contain the number of `DATATYPE_RDBPACKET` chunks to buffer. If a `DATATYPE_HEADER` is not received beforehand, then it is safe to assume that all data is included and that the packet can be sent to the remote debugger.
 
 
 #### DATATYPE_HEARTBEAT
