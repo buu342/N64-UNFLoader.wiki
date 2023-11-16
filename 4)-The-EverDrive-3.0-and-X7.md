@@ -56,7 +56,7 @@ The EverDrive does not have a standard USB communication protocol, therefore, if
 
 :warning: The packet should be aligned to the nearest 2 bytes, so append a zero at the end of `CMPH` if needed. 
 
-:warning: Prior to Version 2 of the USB protocol the data was 16 byte aligned instead. If you are writing a PC side tool and you receive a heartbeat packet, then you know that you are dealing with V2 of the protocol and that you should read to the nearest 2 bytes. If you did not receive a heartbeat packet from the N64 at all, assume that the ROM is using the old version of the protocol (that is, 16 byte alignment).
+:warning: Prior to Version 2 of the USB protocol, the data was 16 byte aligned instead. If you are writing a PC side tool and you receive a heartbeat packet, then you know that you are dealing with V2 of the protocol and that you should read to the nearest 2 bytes. If you did not receive a heartbeat packet from the N64 at all, assume that the ROM is using the old version of the protocol (that is, 16 byte alignment).
 
 
 ### PC -> N64 USB Communication
