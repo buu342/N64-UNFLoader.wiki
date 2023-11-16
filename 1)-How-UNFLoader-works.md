@@ -45,7 +45,7 @@ DeviceError device_close();
 
 
 ### Debug mode
-If the `-d` argument is provided to UNFLoader during intialization, once a ROM is uploaded to a flashcart, UNFLoader enters `debug mode`. In this state, the tool enters an loop where it periodically calls the `device_receivedata` function to detect incoming data. This is handled by the `debug_main` function in `debug.cpp`. In order to access debug mode, `device_testdebug` must return `DEVICEERR_OK`. Whether it does will depend on the flashcart or potentially its firmware.
+If the `-d` argument is provided to UNFLoader during intialization, once a ROM is uploaded to a flashcart, UNFLoader enters `debug mode`. In this state, the tool enters a loop where it periodically calls the `device_receivedata` function to detect incoming data. This is handled by the `debug_main` function in `debug.cpp`. In order to access debug mode, `device_testdebug` must return `DEVICEERR_OK`. Whether it does will depend on the flashcart or potentially its firmware.
 
 
 ### Communication protocol
