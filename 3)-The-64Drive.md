@@ -12,8 +12,6 @@ UNFLoader implemented 64Drive communication using the [D2XX FTDI library](https:
 ### Differences between Hardware 1 and 2 revisions
 HW1 runs in Asynchronous mode while HW2 runs in Synchronous mode. For USB communication, in theory HW2 features a mode called "Extended Address", which allows the 64Drive to support ROMs up to 256MB in size. This functionality does not actually work on the 64Drive, it was presumably going to be added in the next firmware update (which never happened).
 
-The HW2 also supports a few more features than the HW1, such as extended mode addressing.
-
 
 ### Detecting a 64Drive (PC side)
 After probing the connected devices, it is a matter of comparing the `Description` and `ID` values to see if they match up with any of the following:
@@ -42,7 +40,7 @@ To upload a ROM, the N64 must be turned off and the USB must be connected. The 6
 
 
 ### Checking if the device supports Debug Mode
-The 64Drive has the `0x80` command, which gets the version of the firmware. Mask the received result `0x0000FFFF`. If the result is smaller than `205`, then the device will not support debug mode. 
+The 64Drive has the `0x80` command, which gets the version of the firmware. Mask the received result with `0x0000FFFF`. If the result is smaller than `205`, then the device will not support debug mode. 
 
 :warning: If a ROM is currently running on the cart, and it is actively outputting through USB, the CMP signal might get mixed in between incoming data, so you will need to filter it out.
 
