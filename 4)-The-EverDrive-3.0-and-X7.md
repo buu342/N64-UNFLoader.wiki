@@ -56,7 +56,7 @@ The EverDrive does not have a standard USB communication protocol, therefore, if
 
 :warning: The packet should be aligned to the nearest 2 bytes, so append a zero at the end of `CMPH` if needed. 
 
-:warning: Prior to Version 2 of the USB protocol, the data was 16 byte aligned instead. If you are writing a PC side tool and you receive a heartbeat packet, then you know that you are dealing with V2 of the protocol and that you should read to the nearest 2 bytes. If you did not receive a heartbeat packet from the N64 at all, assume that the ROM is using the old version of the protocol (that is, 16 byte alignment).
+:warning: Prior to Version 2 of the USB protocol, the data was 16 byte aligned instead. If you receive a heartbeat packet from the N64, then you know that you are dealing with V2 of the protocol and that you should read to the nearest 2 bytes. If you did not receive a heartbeat packet from the N64 at all, assume that the ROM is using the old version of the protocol (that is, 16 byte alignment).
 
 
 ### PC -> N64 USB Communication
@@ -64,4 +64,4 @@ On the PC side, simply just write data to USB as everything should be handled by
 
 In order to read the USB buffer on the N64, you can check out the source code to ED64-XIO in KRIKzz's git repo, specifically, the function `sysPI_rd` in [sys.c](https://github.com/krikzz/ED64/blob/master/ED64-XIO/src/sys.c), and `bi_reg_rd` + `bi_usb_rd` in [bios.c](https://github.com/krikzz/ED64/blob/master/ED64-XIO/src/bios.c).
 
-:warning: Prior to Version 2 of the USB protocol the data was 512 byte aligned instead. If you read a heartbeat packet, then you know that you are dealing with V2 of the protocol and that you should read to the nearest 2 bytes. If you did not receive a heartbeat packet from the N64 at all, assume that the ROM is using the old version of the protocol (that is, 512 byte alignment).
+:warning: Prior to Version 2 of the USB protocol, the data was 512 byte aligned instead. If you receive a heartbeat packet from the N64, then you know that you are dealing with V2 of the protocol and that you should read to the nearest 2 bytes. If you did not receive a heartbeat packet from the N64 at all, assume that the ROM is using the old version of the protocol (that is, 512 byte alignment).
