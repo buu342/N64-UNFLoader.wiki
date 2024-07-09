@@ -4,7 +4,7 @@ The EverDrive 3.0 and X7 are made by KRIKzz, with the X7 still being sold [on hi
 
 Unlike the 64Drive, the EverDrive must first be booted into for USB functions to work. This is because the initial ROM loading process has to be done through whatever OS is currently running on the cart. For simplification reasons, this wiki page will assume you are using either KRIKzz's OS, or NetworkFusion's unofficial OS (which uses the same OS USB protocol as KRIKzz's). However, an SD card is not a requirement for loading ROMs through USB!
 
-UNFLoader implemented 64Drive communication using the [D2XX FTDI library](https://ftdichip.com/drivers/d2xx-drivers/).
+UNFLoader implemented EverDrive communication using the [D2XX FTDI library](https://ftdichip.com/drivers/d2xx-drivers/).
 
 :warning: **All data (both sent and received) on the EverDrive must be 2 byte aligned.**
 
